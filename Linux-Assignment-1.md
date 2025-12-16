@@ -73,8 +73,14 @@ cd
 
 cd training
 
+<img width="562" height="117" alt="image" src="https://github.com/user-attachments/assets/ddab29ef-609f-4df2-bc61-08a0adabc317" />
+
+
 
 # Display the present working directory.
 
 
 pwd
+
+<img width="562" height="117" alt="image" src="https://github.com/user-attachments/assets/7198a57d-8a03-4304-b01a-1808d428d24e" />
+
