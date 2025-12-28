@@ -14,6 +14,9 @@
 
 
 # • List employees whose salary is greater than 5000.
+
+
+
 # • Find employees who work in department 90.
 # • Display employees whose job_id is 'MAN'.
 # • List employees without department .
