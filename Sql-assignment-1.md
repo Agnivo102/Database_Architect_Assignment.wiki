@@ -1,0 +1,21 @@
+• Select all columns from the EMPLOYEES table.
+• Retrieve the first and last names of all employees.
+• Show all employees whose salary greater then 4000 or less then 14000.
+• List employees whose salary is greater than 5000.
+• Find employees who work in department 90.
+• Display employees whose job_id is 'MAN'.
+• List employees without department .
+• Show employees with a commission percentage.
+• Get employees without a manager.
+• Retrieve employee names and salaries, PF 10% of salary, HRA 12% of Salary and Total 
+Salary = Salary +HRA-PF.
+• Select the employees whose last name start with ‘L’.
+• Select job IDs from employees table.
+• Find the employees in department 50.
+• List employees with first names starting with 'A'.
+• Find employees whose names contain the letter 'e'.
+• Display employees having First Name start with ‘P’ and working in department 80.
+• Show the full name (first + last name) of each employee.
+• List employees where the salary is between 3000 and 6000.
+• Show the employee’s first name who receive a commission.
+• List employees who don’t receive a commission.
