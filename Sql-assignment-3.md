@@ -1,27 +1,32 @@
 # Display employee full name by concatenating FIRST_NAME and LAST_NAME.
 
 Select concat(first_name, lpad(last_name, length(last_name) +1)) name from employees;
+<img width="1124" height="442" alt="image" src="https://github.com/user-attachments/assets/a2cddfac-b627-43b5-93a4-06a68797c962" />
 
 
 # Show employee FIRST_NAME in uppercase and LAST_NAME in lowercase.
 
 Select upper(first_name), lower(last_name) from employees;
+<img width="1054" height="413" alt="image" src="https://github.com/user-attachments/assets/cb7ccd9a-f5a1-42c3-be58-7a2ad9aa8222" />
 
 
 # Display employee names whose FIRST_NAME length > 6.
 
 Select first_name || ' ' || last_name names from employees where length(first_name) > 6;
+<img width="1128" height="419" alt="image" src="https://github.com/user-attachments/assets/ad6bf0e5-9f15-4ab7-833a-9c84b2759dba" />
 
 
 # 4. Show employee details with annual salary.
 
 Select employee_id, first_name || ' ' || last_name names, salary, department_id, salary *12 "Annual Salary" from employees;
+<img width="1801" height="647" alt="image" src="https://github.com/user-attachments/assets/3ebe1d10-2e48-49d4-91f1-aa39153a0f88" />
 
 
 # 5. Display employees whose commission is NULL.
 
 Select * from employees where commission_pct is null;
 
+<img width="1920" height="725" alt="image" src="https://github.com/user-attachments/assets/7936c1e5-f63c-4e7f-9143-eaebaf31e58f" />
 
 
 # 6. Show employees with commission amount, replacing NULL with 0.
