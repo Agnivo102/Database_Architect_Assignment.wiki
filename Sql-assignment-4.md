@@ -1,38 +1,45 @@
 # Write a query to display employee names and their department names.
 
 Select e.first_name || ' ' || e.last_name name, d.department_name from employees e inner join departments d on e.department_id = d.department_id;
+<img width="1899" height="622" alt="image" src="https://github.com/user-attachments/assets/64d8959b-5b16-40ac-beb3-0e3b9f501640" />
 
 
 # 2. Display employee name, job title, and department name for all employees.
 
 Select e.first_name || ' ' || e.last_name name,  e.job_id, d.department_name from employees e inner join departments d on e.department_id = d.department_id;
+<img width="1896" height="598" alt="image" src="https://github.com/user-attachments/assets/78e6d9d4-adc7-4bbe-b728-ccf4598e131c" />
 
 
 # 3. List all employees who do not belong to any department.
 
 Select first_name || ' ' || last_name name from employees where department_id is null;
+<img width="1467" height="153" alt="image" src="https://github.com/user-attachments/assets/f851a1a0-af23-4852-82db-ede2044e8f5a" />
 
 
 4. Write a query to show department names along with the city they are located in.
 
 
-Select d.department_name, l.city from departments d, location l where d.location_id = l.location_id;
+Select d.department_name, l.city from departments d, locations l where d.location_id = l.location_id;
+<img width="1659" height="570" alt="image" src="https://github.com/user-attachments/assets/42b8f130-5cbd-4da7-b7ae-4ada519364dc" />
 
 
 
 # 5. Display employee name, manager name, and department name.
 
 Select e.first_name || ' ' || e.last_name name, m.first_name || ' ' || m.last_name manager, d.department_name from employees e, employees m, departments d where m.employee_id = e.manager_id and e.department_id = d.department_id;
+<img width="1893" height="671" alt="image" src="https://github.com/user-attachments/assets/9ae4664e-335d-4941-acf6-4205828f8253" />
 
 
 # 6. List all employees who work in the same department as their manager.
 
 Select e.first_name || ' ' || e.last_name "Same department as Manager" from employees e, employees m where m.employee_id = e.manager_id and m.department_id = e.department_id;
+<img width="1897" height="956" alt="image" src="https://github.com/user-attachments/assets/29a35dba-3f22-48f9-bb5b-36f46a320222" />
 
 
 # 7. Show employees whose salary is greater than their manager’s salary.
 
-Select e.first_name || ' ' || e.last_name employee, e.salary "Employee Salary", m.first_name || ' ' || m.last_name manager, m.salary "Manager Salary" from employees e inner join employees m on e.manager_id = e.employee_id and e.salary > m.salary;
+Select e.first_name || ' ' || e.last_name employee, e.salary "Employee Salary", m.first_name || ' ' || m.last_name manager, m.salary "Manager Salary" from employees e inner join employees m on e.manager_id = m.employee_id and e.salary > m.salary;
+<img width="1900" height="261" alt="image" src="https://github.com/user-attachments/assets/24c43987-d6cf-4191-a55f-95473e912aef" />
 
 
 # 8. Display department name and the number of employees in each department.
