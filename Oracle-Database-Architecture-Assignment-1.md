@@ -13,8 +13,7 @@ Ps -ef | grep pmon
 
 3. How to check Processes up/running
 
-Top
-
+Ps -ef | grep smon
 
 4. How to check Tablespace size
 
@@ -57,7 +56,7 @@ Show parameter control_files
 
 11. How to check password file location
 
-
+Show parameter password file
 
 
 12. How to check alert log file location
@@ -67,8 +66,7 @@ Show parameter control_files
 
 13. How to check redolog file location
 
-
-
+Select a.group#, a.members, b.member, a.sequence#, a.bytes/1024/1024 "Size in MB" from v$log a inner join v$logfile b on a.group# = d.group#;
 
 
 14. How to drop tablespace
