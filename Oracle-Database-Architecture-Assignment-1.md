@@ -91,7 +91,7 @@ Create spfile from pfile;
 
 18. How to check maxsize of the datafile
 
-
+Select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", maxbytes/1024/1024 "Maximum size in MB" from dba_data_files;
 
 
 19. How to create bigfile Tablespace
@@ -106,7 +106,7 @@ Create temporary tablespace temp2 tempfile 'path' size 10M autoextend on maxsize
 
 Change the default temporary tablespace from previous one to this one. 
 
-Alter database default temporary tablespace = temp2;
+Alter database default temporary tablespace temp2;
 
 21. How to create undo tablespace
 
@@ -120,9 +120,7 @@ Startup nomount
 
 23. How to start database mount
 
-Startup nomount
-Alter database mount
-
+Startup mount
 
 24. How to switch logfile
 
@@ -188,12 +186,13 @@ Grant Select, Insert on hr.employees to agnivo;
 
 36. How to check user login time
 
+Select username, last_login from dba_users;
 
 
 37. how to check user last login time
 
 
-
+Select username, last_login from dba_users;
 
 38. How to check users object privileges
 
@@ -221,7 +220,7 @@ Select username from dba_users;
  
 43. Write a script to grant all privileges of hr user to your name user
 
-Grant (select privilege from dba_tab_privs) on hr.employees
+Grant (select privilege from dba_tab_privs) on hr.employees ????
 
 
 44. create a role rolename like Role_1
