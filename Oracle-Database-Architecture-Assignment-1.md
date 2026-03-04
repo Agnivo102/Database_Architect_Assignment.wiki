@@ -5,29 +5,47 @@ Startup
 
 System Global Area Size:
 
+<img width="397" height="213" alt="image" src="https://github.com/user-attachments/assets/bcc43d0f-64d5-485e-bd9d-e0c2ef01ec60" />
 
 
 2. How to check database up/running 
 
 Ps -ef | grep pmon
 
+<img width="653" height="89" alt="image" src="https://github.com/user-attachments/assets/7c48bfeb-1794-4e73-884e-dedd386877a6" />
+
+
 3. How to check Processes up/running
 
 Ps -ef | grep smon
+
+<img width="644" height="263" alt="image" src="https://github.com/user-attachments/assets/2aea0532-515e-4765-b03f-7aaf5202d2cf" />
+
 
 4. How to check Tablespace size
 
 Select file_id, file_name, value, tablespace_name, bytes/1024/1024 "Size in MB" from dba_data_files;
 
+<img width="889" height="516" alt="image" src="https://github.com/user-attachments/assets/ee03062c-cdae-4524-8e1a-c266251a8d89" />
+
 
 5. How to resize datafile 
 
-Alter tablespace dammy datafile 'path' resize 100M;
+Alter database datafile 'path' resize 100M;
+
+<img width="904" height="624" alt="image" src="https://github.com/user-attachments/assets/789d9500-db76-4608-9083-c3d61eddb4bc" />
+
 
 
 6. How to offline datafile
 
-Alter tablespace dammy datafile 'path' offline;
+Alter database datafile 'path' offline;
+
+? Why? This should just offline the datafile but why is this showing this.
+
+<img width="1026" height="621" alt="image" src="https://github.com/user-attachments/assets/7a9c515a-f81b-40fd-abed-b3ccc5c9752f" />
+?
+<img width="682" height="144" alt="image" src="https://github.com/user-attachments/assets/832184aa-950a-48a3-b70e-9eeea335c173" />
 
 
 7. How to change processes parameter value
@@ -37,26 +55,36 @@ Alter system set processes = 400 scope = spfile;
 
 Restart the database. 
 
+<img width="952" height="582" alt="image" src="https://github.com/user-attachments/assets/47997604-9e9a-494b-919f-1c2da3c59205" />
+
 
 8. How to check archive location
 
 Select name, sequence# from v$archived_log;
+
+<img width="675" height="771" alt="image" src="https://github.com/user-attachments/assets/7b3e1c0a-395f-4cd4-862e-b26f29b7fab9" />
 
 
 9. How to check datafile location
 
 Select file_id, file_name, value, tablespace_name, bytes/1024/1024 "Size in MB" from dba_data_files;
 
+<img width="1033" height="502" alt="image" src="https://github.com/user-attachments/assets/9129bc05-13d9-492d-b4d9-157d01a0b019" />
+
+
 
 10. How to check controlfile location
 
 Show parameter control_files
 
+<img width="743" height="212" alt="image" src="https://github.com/user-attachments/assets/6acaa2ef-706c-4a0b-804c-a26effe1bc12" />
 
 
 11. How to check password file location
 
 Show parameter password file
+
+<img width="1891" height="134" alt="image" src="https://github.com/user-attachments/assets/4cd5a676-56e0-45e0-adfc-8aef6bd37cf7" />
 
 
 12. How to check alert log file location
@@ -68,14 +96,21 @@ Show parameter password file
 
 Select a.group#, a.members, b.member, a.sequence#, a.bytes/1024/1024 "Size in MB" from v$log a inner join v$logfile b on a.group# = d.group#;
 
+<img width="1313" height="306" alt="image" src="https://github.com/user-attachments/assets/c731b8bd-c986-424b-9994-c5c3839fff75" />
+
 
 14. How to drop tablespace
 
 Drop tablespace dammy including content and datafiles;
 
+<img width="1033" height="842" alt="image" src="https://github.com/user-attachments/assets/9a1ad185-d098-4b46-a3e8-2a3f200d166a" />
+
+
 15. How to drop datafile
 
 Alter tablespace dammy drop datafile 'path';
+
+<img width="749" height="570" alt="image" src="https://github.com/user-attachments/assets/bc545138-8938-4133-a3cf-37e8810ec15e" />
 
 
 16. How to create pfile from spfile
