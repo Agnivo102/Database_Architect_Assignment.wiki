@@ -162,34 +162,50 @@ Create undo tablespace undo3 datafile 'path' size 10M autoextend on maxsize 100M
 
 Startup nomount
 
+<img width="385" height="170" alt="image" src="https://github.com/user-attachments/assets/b28eb26c-c4a0-46cd-80d5-8dfdb69f7c46" />
+
 
 23. How to start database mount
 
 Startup mount
 
+<img width="402" height="187" alt="image" src="https://github.com/user-attachments/assets/0bcb6547-0c6d-4c32-aecf-77fb0a43f2cb" />
+
+
 24. How to switch logfile
 
 Alter system switch logfile;
 
+<img width="1417" height="585" alt="image" src="https://github.com/user-attachments/assets/f49fd1bf-23c6-4932-a237-6b08f88b5a2e" />
+
+
 25. Create tablespace myprod and datafile myprod01.dbf
 
 Create tablespace myprod datafile 'u01/myprod01.dbf' size 10M autoextend on maxsize 100M;
+
+<img width="1159" height="73" alt="image" src="https://github.com/user-attachments/assets/19f46967-6561-4ed5-9561-553b39477335" />
 
 
 26. Create user SHA
 
 Create user SHA identified by sha default tablespace dammy;
 
+<img width="591" height="75" alt="image" src="https://github.com/user-attachments/assets/dd0e977c-4906-4266-b97d-9e9678d0ae4f" />
 
+<img width="812" height="109" alt="image" src="https://github.com/user-attachments/assets/51950c12-b00c-4d62-abc6-f65670ada63c" />
 
 27. Give quota 2GB to user SHA
 
 Alter user SHA quota 2G on dammy;
 
+<img width="358" height="78" alt="image" src="https://github.com/user-attachments/assets/cf1d0a69-a455-4dec-93f2-64941904b37a" />
+
 
 28. Increase the quota size 2GB to 5GB
 
 Alter user SHA quota 3G on dammy;
+
+<img width="368" height="107" alt="image" src="https://github.com/user-attachments/assets/d8c26870-b549-4587-99a3-1e07903ae2e2" />
 
 
 29. Give system permission to user SHA
@@ -197,26 +213,41 @@ Alter user SHA quota 3G on dammy;
 
 Grant create session, create table to SHA;
 
+<img width="449" height="81" alt="image" src="https://github.com/user-attachments/assets/4a6cfabb-fe17-4c10-8dea-22f24dd63483" />
+
+<img width="880" height="130" alt="image" src="https://github.com/user-attachments/assets/3f68a1b0-84eb-4570-8ca8-51dd4b66743f" />
+
 
 30. Drop the user SHA
 
 
 Drop user SHA cascade;
 
+<img width="815" height="185" alt="image" src="https://github.com/user-attachments/assets/6782acce-4054-44be-877a-c829ec5d796f" />
+
+
 31. Create another user with your first name and Set myprod as default tablespace 
 
 
 Create user agnivo identified by agnivo default tablespace myprod;
+
+<img width="847" height="215" alt="image" src="https://github.com/user-attachments/assets/48373a8e-27c5-4ce1-83ff-c6e517cb9a06" />
 
 
 32. Give system privileges permission to user
 
 Grant create session, create table to agnivo;
 
+<img width="466" height="71" alt="image" src="https://github.com/user-attachments/assets/56d4d418-0ad7-4304-8187-05cac63a8433" />
+
+<img width="905" height="141" alt="image" src="https://github.com/user-attachments/assets/1b2c0436-5f0c-4cbf-81d2-a6abe007f232" />
+
 
 33. Give select, Insert privileges of Employees table to your name user
 
 Grant Select, Insert on hr.employees to agnivo;
+
+<img width="1069" height="234" alt="image" src="https://github.com/user-attachments/assets/396f5db4-6d02-4ebd-904d-d47d12919d92" />
 
 
 34. Change the password of your name user
@@ -227,17 +258,21 @@ Grant Select, Insert on hr.employees to agnivo;
 
 
 
-
-
 36. How to check user login time
 
 Select username, last_login from dba_users;
+
+<img width="798" height="141" alt="image" src="https://github.com/user-attachments/assets/9d4b0e58-9c61-45f8-96a7-d852f86dec1e" />
+
 
 
 37. how to check user last login time
 
 
 Select username, last_login from dba_users;
+
+<img width="798" height="141" alt="image" src="https://github.com/user-attachments/assets/e87c9280-7540-4fc3-87fc-8350dcf39363" />
+
 
 38. How to check users object privileges
 
@@ -248,6 +283,7 @@ Select grantee, owner, grantor, privilege from dba_tab_privs where lower(grantee
 
 Select grantee, privilege, admin_option from dba_sys_privs where lower(grantee) like 'agnivo';
 
+<img width="1074" height="148" alt="image" src="https://github.com/user-attachments/assets/0e25cbc3-2d13-473c-9462-bc141db28e16" />
 
 
 40. How to check active and inactive session
@@ -256,7 +292,10 @@ Select grantee, privilege, admin_option from dba_sys_privs where lower(grantee) 
 
 41. How to check how many usre in database
 
-Select username from dba_users;
+Select count(username) from dba_users;
+
+<img width="397" height="106" alt="image" src="https://github.com/user-attachments/assets/31094f71-36a1-4ef3-aea3-a1ca05584ffa" />
+
 
 
 42. Create a synonym for hr.employees table
