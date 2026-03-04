@@ -146,19 +146,16 @@ Create bigfile tablespace d datafile 'path' size 10M autoextend on next 1M maxsi
 
 Create temporary tablespace temp2 tempfile 'path' size 10M autoextend on maxsize 100M;
 
-<img width="1285" height="669" alt="image" src="https://github.com/user-attachments/assets/e4145564-9ec8-4702-bcf3-f0bf3bc94a9b" />
-
-
-Change the default temporary tablespace from previous one to this one. 
-
 Alter database default temporary tablespace temp2;
 
-<img width="1045" height="213" alt="image" src="https://github.com/user-attachments/assets/f949460d-b84c-46e6-ba44-271b535891ab" />
+<img width="849" height="368" alt="image" src="https://github.com/user-attachments/assets/1e64d1c6-ab6d-462a-891c-90847b67e349" />
 
 
 21. How to create undo tablespace
 
 Create undo tablespace undo3 datafile 'path' size 10M autoextend on maxsize 100M;
+
+<img width="1906" height="728" alt="image" src="https://github.com/user-attachments/assets/c7125d24-2950-439d-96b8-9042eac1fdd3" />
 
 
 22. How to start database nomount
