@@ -86,6 +86,8 @@ Show parameter password file
 
 <img width="1891" height="134" alt="image" src="https://github.com/user-attachments/assets/4cd5a676-56e0-45e0-adfc-8aef6bd37cf7" />
 
+<img width="1864" height="73" alt="image" src="https://github.com/user-attachments/assets/6468ea77-84aa-49e4-9bb1-e57b7073074a" />
+
 
 12. How to check alert log file location
 
@@ -117,31 +119,42 @@ Alter tablespace dammy drop datafile 'path';
 
 Create pfile from spfile;
 
+<img width="295" height="105" alt="image" src="https://github.com/user-attachments/assets/13ff3d23-33a8-44db-96dd-aafd4aa78b7b" />
 
 
 17. How to create spfile from pfile
 
 Create spfile from pfile;
 
+<img width="727" height="353" alt="image" src="https://github.com/user-attachments/assets/20cbaea6-9bd7-4cd2-8a4d-2ac8813d14a2" />
 
 18. How to check maxsize of the datafile
 
 Select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", maxbytes/1024/1024 "Maximum size in MB" from dba_data_files;
+
+<img width="1904" height="518" alt="image" src="https://github.com/user-attachments/assets/23a4b812-1431-4e46-8296-bcb26b20b945" />
 
 
 19. How to create bigfile Tablespace
 
 Create bigfile tablespace d datafile 'path' size 10M autoextend on next 1M maxsize 1G;
 
+<img width="997" height="327" alt="image" src="https://github.com/user-attachments/assets/f170cb68-ef59-41ca-b527-0506cc3dcb97" />
 
 
-20. How to create temporary tablepsace
+### 20. How to create temporary tablepsace
 
 Create temporary tablespace temp2 tempfile 'path' size 10M autoextend on maxsize 100M;
+
+<img width="1285" height="669" alt="image" src="https://github.com/user-attachments/assets/e4145564-9ec8-4702-bcf3-f0bf3bc94a9b" />
+
 
 Change the default temporary tablespace from previous one to this one. 
 
 Alter database default temporary tablespace temp2;
+
+<img width="1045" height="213" alt="image" src="https://github.com/user-attachments/assets/f949460d-b84c-46e6-ba44-271b535891ab" />
+
 
 21. How to create undo tablespace
 
