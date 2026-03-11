@@ -252,10 +252,15 @@ Grant Select, Insert on hr.employees to agnivo;
 
 ### 34. Change the password of your name user
 
+Alter user agnivo identified by aghoi;
 
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/9559f2e5-c9ec-4baa-a667-1fc6ec276871" />
 
 ### 35. How to unlock user
 
+Alter user agnivo account unlock;
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/43267d4f-0158-466d-be97-059b8e733c94" />
 
 
 ### 36. How to check user login time
@@ -304,11 +309,47 @@ Select count(username) from dba_users;
  
 43. Write a script to grant all privileges of hr user to your name user
 
-Grant (select privilege from dba_sys_privs where lower(grantee) like 'hr') to agnivo;
+set heading off
+set feedback off
+set echo off
+spool /home/oracle/grant_revoke_temp.sql
+select 'revoke '||privilege||' on '||owner||'.'||table_name||' from &user_revoke_object_privileges;' from dba_tab_privs where lower(grantee) like '&user';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+
+spool /home/oracle/grant_revoke_temp.sql
+select 'revoke '||privilege||' from &user;' from dba_sys_privs where lower(grantee) like '&user_revoke_system_privileges';
+spool off
+@/home/oracle/grant_revoke_temp.sql
+set heading on
+set feedback on
+
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/810a49cd-4afd-42c3-a6b2-1611966c6cdf" />
+
+<img alt="Screenshot" style="max-width:100%; height: auto;" src="https://github.com/user-attachments/assets/aa90af21-822a-455d-ace5-e111408cd6d9" />
 
 
 ### 44. create a role rolename like Role_1
+
+Create role Role_1;
+
 ### 45. How to give system privileges to role_1
+
+Grant create session to Role_1;
+
+
 ### 46. How to give object privileges to role_1
+
+Grant select, delete on hr.departments to Role_1;
+
+
 ### 47. How to give role_1 privileges to new role
+
+Create role role_2;
+Grant Role_1 to role_2;
+
+
 ### 48. How to drop role
+
+Drop role Role_1;
