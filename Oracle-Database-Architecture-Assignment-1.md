@@ -293,6 +293,7 @@ Select grantee, privilege, admin_option from dba_sys_privs where lower(grantee) 
 
 ### 40. How to check active and inactive session
 
+V$session
 
 
 ### 41. How to check how many usre in database
