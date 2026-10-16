@@ -169,7 +169,7 @@ OPatch succeeded.
 ### /u01/patches/33859214/33803476 patches
 
 
-### 1.1. /u01/patches/33859214/33803476/33575402
+#### 1.1. /u01/patches/33859214/33803476/33575402
 ```text
 [oracle@localhost 33575402]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -192,7 +192,7 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch completed with warnings.
 ```
-### 1.1.1. /u01/patches/33859214/33803476/33575402 logfile:
+##### 1.1.1. /u01/patches/33859214/33803476/33575402 logfile:
 ```text
                                     OUI version       : 12.2.0.7.0
                                     OUI location      : /u01/app/oracle/product/19.0.0/dbhome_1/oui
@@ -226,7 +226,7 @@ OPatch completed with warnings.
 [Oct 15, 2026 10:05:13 AM] [INFO]   Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_10-05-08AM_1.log
  
 ```
-### 1.2. /u01/patches/33859214/33803476/33806152
+#### 1.2. /u01/patches/33859214/33803476/33806152
 
 ```text
 [oracle@localhost 33806152]$ $ORACLE_HOME/OPatch/opatch apply
@@ -436,7 +436,7 @@ OPatch succeeded.
 [oracle@localhost 33806152]$
 ```
 
-### 1.3 /u01/patches/33859214/33803476/33815596
+#### 1.3 /u01/patches/33859214/33803476/33815596
 ```
 [oracle@localhost 33815596]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -510,7 +510,7 @@ OPatch succeeded.
 [oracle@localhost 33815596]$
 ```
 
-### 1.4. /u01/patches/33859214/33803476/33815607
+#### 1.4. /u01/patches/33859214/33803476/33815607
 
 [oracle@localhost 33815607]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -534,7 +534,7 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 OPatch completed with warnings.
 
 ```
-### 1.4.1. /u01/patches/33859214/33803476/33815607 logfile
+##### 1.4.1. /u01/patches/33859214/33803476/33815607 logfile
 ```text
 
 [Oct 15, 2026 3:06:21 PM] [INFO]    CAS Dynamic Loading :
@@ -567,7 +567,7 @@ OPatch completed with warnings.
 "/u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_15-06-20PM_1.log" 46L, 4980C
 ```
 
-### 1.5. /u01/patches/33859214/33803476/33911149
+#### 1.5. /u01/patches/33859214/33803476/33911149
 ```text
 [oracle@localhost 33911149]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -590,7 +590,7 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch completed with warnings.
 ```
-### 1.5.1. /u01/patches/33859214/33803476/33911149 its log:
+##### 1.5.1. /u01/patches/33859214/33803476/33911149 its log:
 ```text
 [Oct 15, 2026 3:15:58 PM] [INFO]    CAS Dynamic Loading :
                                     CasClasspathLoader: Opatch path to be searched for cas jars :/u01/app/oracle/product/19.0.0/dbhome_1/OPatch/jlib
@@ -622,9 +622,9 @@ OPatch completed with warnings.
 "/u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_15-15-57PM_1.log" 46L, 4980C
 ```
 
-## 2. /u01/patches/33859214/33808367 patches
+### 2. /u01/patches/33859214/33808367 patches
 
-### 2.1. There is no other sub-patches inside this one. So /u01/patches/33859214/33808367 patch:
+#### 2.1. There is no other sub-patches inside this one. So /u01/patches/33859214/33808367 patch:
 ```text
 [oracle@localhost 33808367]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
