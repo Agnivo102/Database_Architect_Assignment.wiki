@@ -25,7 +25,7 @@ prod		 localhost.localdomain						  19.0.0.0.0	    19.3.0.0.0
 
 ```
 ### 2. Database status
-
+```text
 SQL> select name, db_unique_name, open_mode, database_role, log_mode, flashback_on from v$database;
 
 
@@ -48,8 +48,8 @@ INSTANCE_NAME	 STATUS       DATABASE_STATUS	STARTUP_TIME
 ---------------- ------------ ----------------- -------------------
 prod		 OPEN	      ACTIVE		15/10/2026 09:11:27
 
-
-3. Check invalid objects
+```
+### 3. Check invalid objects
 
 
 SQL> select owner, object_type, count(*) as invalid_count from dba_objects where status = 'INVALID' group by owner, object_type order by owner, object_type;
@@ -57,24 +57,23 @@ SQL> select owner, object_type, count(*) as invalid_count from dba_objects where
 
 no rows selected
 
-
-4. Purge Recycle Bin
-
+```
+### 4. Purge Recycle Bin
+```text
 SQL> purge recyclebin;
 
 Recyclebin purged.
 
+```
 
 
-33859214/33803476/33806152
-
-5. Upgrade the OPatch utility tool and unzip the patch file in another empty directory
+### 5. Upgrade the OPatch utility tool and unzip the patch file in another empty directory
 
 Rename the older version utility tool another name, then unzip the OPatch utility tool file in the ORACLE HOME directory. Then unzip the actual patch file in another empty directory.
 
 
-6. Validate the oracle Inventory:
-
+### 6. Validate the oracle Inventory:
+```text
 
 [oracle@localhost OPatch]$ $ORACLE_HOME/OPatch/opatch lsinventory -detail -oh $ORACLE_HOME
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -98,8 +97,8 @@ ARU platform description:: Linux x86-64
 Installed Top-level Products (1):
 
 Oracle Database 19c                                                  19.0.0.0.0
-
-7. Run OPatch Conflict Check:
+```
+### 7. Run OPatch Conflict Check:
 
 OPatch failed with error code 135
 [oracle@localhost OPatch]$ $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patches/33859214/33803476/33806152
@@ -141,9 +140,9 @@ Invoking prereq "checkconflictagainstohwithdetail"
 Prereq "checkConflictAgainstOHWithDetail" passed.
 
 OPatch succeeded.
+```text
 
-
-8. Run OPatch System Space Check
+### 8. Run OPatch System Space Check
 
 [oracle@localhost OPatch]$ $ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -193,8 +192,8 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch completed with warnings.
 
-1.1.1. /u01/patches/33859214/33803476/33575402 logfile:
-
+### 1.1.1. /u01/patches/33859214/33803476/33575402 logfile:
+```text
                                     OUI version       : 12.2.0.7.0
                                     OUI location      : /u01/app/oracle/product/19.0.0/dbhome_1/oui
                                     Log file location : /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_10-05-08AM_1.log
@@ -226,10 +225,10 @@ OPatch completed with warnings.
 [Oct 15, 2026 10:05:13 AM] [INFO]   Finishing UtilSession at Thu Oct 15 10:05:13 IST 2026
 [Oct 15, 2026 10:05:13 AM] [INFO]   Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_10-05-08AM_1.log
  
+```
+### 1.2. /u01/patches/33859214/33803476/33806152
 
-1.2. /u01/patches/33859214/33803476/33806152
-
-
+```text
 [oracle@localhost 33806152]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -435,10 +434,10 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch succeeded.
 [oracle@localhost 33806152]$
+```
 
-
-1.3 /u01/patches/33859214/33803476/33815596
-
+### 1.3 /u01/patches/33859214/33803476/33815596
+```
 [oracle@localhost 33815596]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -509,9 +508,9 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch succeeded.
 [oracle@localhost 33815596]$
+```
 
-
-1.4. /u01/patches/33859214/33803476/33815607
+### 1.4. /u01/patches/33859214/33803476/33815607
 
 [oracle@localhost 33815607]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -534,9 +533,9 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch completed with warnings.
 
-
-1.4.1. /u01/patches/33859214/33803476/33815607 logfile
-
+```
+### 1.4.1. /u01/patches/33859214/33803476/33815607 logfile
+```text
 
 [Oct 15, 2026 3:06:21 PM] [INFO]    CAS Dynamic Loading :
                                     CasClasspathLoader: Opatch path to be searched for cas jars :/u01/app/oracle/product/19.0.0/dbhome_1/OPatch/jlib
@@ -566,10 +565,10 @@ OPatch completed with warnings.
 [Oct 15, 2026 3:06:24 PM] [INFO]    [OPSR-TIME] Running prerequisite checks
 [Oct 15, 2026 3:06:24 PM] [INFO]    opatch-external.jar is in /u01/app/oracle/product/19.0.0/dbhome_1/OPatch/jlib/opatch-external.jar
 "/u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_15-06-20PM_1.log" 46L, 4980C
+```
 
-
-1.5. /u01/patches/33859214/33803476/33911149
-
+### 1.5. /u01/patches/33859214/33803476/33911149
+```text
 [oracle@localhost 33911149]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -590,9 +589,9 @@ OPatch Session completed with warnings.
 Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_15-15-57PM_1.log
 
 OPatch completed with warnings.
-
-1.5.1. /u01/patches/33859214/33803476/33911149 its log:
-
+```
+### 1.5.1. /u01/patches/33859214/33803476/33911149 its log:
+```text
 [Oct 15, 2026 3:15:58 PM] [INFO]    CAS Dynamic Loading :
                                     CasClasspathLoader: Opatch path to be searched for cas jars :/u01/app/oracle/product/19.0.0/dbhome_1/OPatch/jlib
                                     CasClasspathLoader : Non CAS based Home
@@ -621,12 +620,12 @@ OPatch completed with warnings.
 [Oct 15, 2026 3:16:01 PM] [INFO]    [OPSR-TIME] Running prerequisite checks
 [Oct 15, 2026 3:16:01 PM] [INFO]    opatch-external.jar is in /u01/app/oracle/product/19.0.0/dbhome_1/OPatch/jlib/opatch-external.jar
 "/u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_15-15-57PM_1.log" 46L, 4980C
+```
 
+## 2. /u01/patches/33859214/33808367 patches
 
-2. /u01/patches/33859214/33808367 patches
-
-2.1. There is no other sub-patches inside this one. So /u01/patches/33859214/33808367 patch:
-
+### 2.1. There is no other sub-patches inside this one. So /u01/patches/33859214/33808367 patch:
+```text
 [oracle@localhost 33808367]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -671,24 +670,24 @@ Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/op
 
 OPatch succeeded.
 [oracle@localhost 33808367]$
+```text
+## Post-patching test:
 
-Post-patching test:
-
-Start the Database
-
-
-2. See the dba registry view, and run datapatch verbose.
+### 1. Start the Database
 
 
+### 2. See the dba registry view, and run datapatch verbose.
+
+```text
 SQL> select install_id, patch_id, patch_type, action, status, description from dba_registry_sqlpatch;
 
 INSTALL_ID   PATCH_ID PATCH_TYPE ACTION 	 STATUS 		   DESCRIPTION
 ---------- ---------- ---------- --------------- ------------------------- ------------------------------
 	 1   29517242 RU	 APPLY		 SUCCESS		   Database Release Update : 19.3
-									   .0.0.190416 (29517242)
+```									   .0.0.190416 (29517242)
 
-3. Run datapatch verbose
-
+### 3. Run datapatch verbose
+```text
 [oracle@localhost OPatch]$ ./datapatch -verbose
 SQL Patching tool version 19.15.0.0.0 Production on Thu Oct 15 15:49:13 2026
 Copyright (c) 2012, 2022, Oracle.  All rights reserved.
@@ -723,9 +722,9 @@ Installing patches...
 
 .......................................(This is currently running)
 
-
+```
 See during running datapatch verbose a change can be noticed here.
-
+```text
 SQL> select install_id, patch_id, patch_type, action, status, description from dba_registry_sqlpatch;
 
 INSTALL_ID   PATCH_ID PATCH_TYPE ACTION 	 STATUS 		   DESCRIPTION
@@ -746,9 +745,9 @@ SQL> Select patch_id, action, status, description, action time from dba_registry
 
   29517242 APPLY	   SUCCESS		     Database Release Update : 19.3 APPLY
 
-
+```text
 This is the complete running of it,
-
+```text
 [oracle@localhost OPatch]$ ./datapatch -verbose
 SQL Patching tool version 19.15.0.0.0 Production on Fri Oct 16 16:16:35 2026
 Copyright (c) 2012, 2022, Oracle.  All rights reserved.
@@ -808,5 +807,5 @@ SQL> Select patch_id, action, status, description, action time from dba_registry
 
 
 						     .0.0.190416 (29517242)
-
+```text
 This parching was successful.
