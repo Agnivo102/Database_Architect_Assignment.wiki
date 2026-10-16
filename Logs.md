@@ -99,7 +99,7 @@ Installed Top-level Products (1):
 Oracle Database 19c                                                  19.0.0.0.0
 ```
 ### 7. Run OPatch Conflict Check:
-
+```text
 OPatch failed with error code 135
 [oracle@localhost OPatch]$ $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/patches/33859214/33803476/33806152
 Oracle Interim Patch Installer version 12.2.0.1.30
@@ -140,10 +140,10 @@ Invoking prereq "checkconflictagainstohwithdetail"
 Prereq "checkConflictAgainstOHWithDetail" passed.
 
 OPatch succeeded.
-```text
+```
 
 ### 8. Run OPatch System Space Check
-
+```text
 [oracle@localhost OPatch]$ $ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -163,14 +163,14 @@ Prereq "checkSystemSpace" passed.
 
 OPatch succeeded.
 
+```
+## Apply the patch:
 
-Apply the patch:
-
-/u01/patches/33859214/33803476 patches
+### /u01/patches/33859214/33803476 patches
 
 
-1.1. /u01/patches/33859214/33803476/33575402
-
+### 1.1. /u01/patches/33859214/33803476/33575402
+```text
 [oracle@localhost 33575402]$ $ORACLE_HOME/OPatch/opatch apply
 Oracle Interim Patch Installer version 12.2.0.1.30
 Copyright (c) 2026, Oracle Corporation.  All rights reserved.
@@ -191,7 +191,7 @@ OPatch Session completed with warnings.
 Log file location: /u01/app/oracle/product/19.0.0/dbhome_1/cfgtoollogs/opatch/opatch2026-10-15_10-05-08AM_1.log
 
 OPatch completed with warnings.
-
+```
 ### 1.1.1. /u01/patches/33859214/33803476/33575402 logfile:
 ```text
                                     OUI version       : 12.2.0.7.0
